@@ -20,7 +20,7 @@ function pwaAndSource(): Plugin {
       const dist = join(root, outDir);
       // 1. archive du code source (licence AGPL : le code doit être accessible)
       try {
-        execFileSync('zip', ['-qr', join(dist, 'holoshift-source.zip'), '.', '-x', 'node_modules/*', 'dist/*', 'public/ai/*', '.git/*', '*.DS_Store', '.netlify/*'], { cwd: root });
+        execFileSync('zip', ['-qr', join(dist, 'holoshift-source.zip'), '.', '-x', 'node_modules/*', 'dist/*', 'public/ai/*', '.git/*', '*.DS_Store', '.netlify/*', '.github/*'], { cwd: root });
       } catch (e) {
         console.warn('[holoshift] archive source non générée :', (e as Error).message);
       }
@@ -50,7 +50,7 @@ function pwaAndSource(): Plugin {
 }
 
 export default defineConfig({
-  base: '/',
+  base: process.env.BASE_PATH || '/',
   plugins: [pwaAndSource()],
   build: {
     target: 'es2020',

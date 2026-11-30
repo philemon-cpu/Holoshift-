@@ -38,12 +38,14 @@ Le site peut être ajouté à l'écran d'accueil et fonctionne hors ligne après
 Vous n'avez pas besoin de savoir coder. Ouvrez une nouvelle conversation avec Claude Code et :
 
 1. Donnez-lui le code du projet : téléchargez l'archive **Code source** (lien en bas de chaque page du site,
-   ou `https://VOTRE-SITE/holoshift-source.zip`) et joignez-la à la conversation.
+   ou `https://VOTRE-NOM.github.io/holoshift/holoshift-source.zip`) et joignez-la à la conversation,
+   ou plus simplement indiquez à Claude votre projet GitHub `VOTRE-NOM/holoshift`.
 2. Décrivez simplement ce que vous voulez, par exemple :
    - « Ajoute une animation de pulsation lumineuse pour les photos. »
    - « Change la couleur principale en vert néon. »
    - « Ajoute l'espagnol. »
-3. Demandez-lui de **redéployer sur Netlify** (le site garde la même adresse).
+3. Le code est aussi sur votre GitHub (projet `holoshift`) : Claude peut y travailler directement.
+   Chaque modification envoyée sur la branche `main` met le site à jour automatiquement (même adresse).
 
 ## Pour les développeurs
 
@@ -53,7 +55,7 @@ Vous n'avez pas besoin de savoir coder. Ouvrez une nouvelle conversation avec Cl
 - Commandes : `npm install`, `npm run dev` (développement), `npm test` (tests), `npm run build` (site dans `dist/`).
 - `scripts/prepare-models.mjs` copie les modèles d'IA dans `public/ai/` ; `scripts/make-assets.mjs` régénère
   icônes et démos ; `scripts/e2e-check.mjs` vérifie tout le parcours dans un navigateur.
-- Déploiement : contenu de `dist/` sur Netlify (voir `netlify.toml`).
+- Déploiement : GitHub Pages, automatique à chaque envoi sur `main` (`.github/workflows/deploy.yml`).
 
 ## Licence
 

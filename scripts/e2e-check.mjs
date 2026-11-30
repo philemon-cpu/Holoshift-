@@ -79,7 +79,7 @@ await step('réglages', async () => {
 await step('détourage photo IA', async () => {
   // photo de test : sujet (cristal) sur un fond chargé
   const png = await page.evaluate(async () => {
-    const img = new Image(); img.src = '/demo/crystal.png'; await img.decode();
+    const img = new Image(); img.src = 'demo/crystal.png'; await img.decode();
     const c = document.createElement('canvas'); c.width = 900; c.height = 1200;
     const g = c.getContext('2d');
     const gr = g.createLinearGradient(0, 0, 900, 1200); gr.addColorStop(0, '#c8b89a'); gr.addColorStop(1, '#6d7f5a'); g.fillStyle = gr; g.fillRect(0, 0, 900, 1200);

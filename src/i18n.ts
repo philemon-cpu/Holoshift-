@@ -146,7 +146,7 @@ const fr = {
   'footer.privacy': 'Confidentialité',
   'footer.source': 'Code source',
   'legal.body': `<h2>Éditeur</h2><p>HoloShift est un projet personnel, non commercial. Contact : via la page du projet où vous avez obtenu ce lien.</p>
-<h2>Hébergement</h2><p>Netlify, Inc. — 512 2nd Street, Suite 200, San Francisco, CA 94107, États-Unis — netlify.com.</p>
+<h2>Hébergement</h2><p>GitHub Pages — GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis — github.com.</p>
 <h2>Fonctionnement</h2><p>HoloShift est un site statique : il n’a ni serveur applicatif, ni base de données, ni compte utilisateur. Tous les traitements (détourage, composition, export) sont réalisés dans votre navigateur.</p>
 <h2>Logiciels libres</h2><p>HoloShift utilise notamment <b>@imgly/background-removal</b> (licence AGPL-3.0), <b>ONNX Runtime Web</b> (MIT), <b>MediaPipe</b> (Apache-2.0), les polices <b>Orbitron</b> et <b>Space Grotesk</b> (SIL OFL). En conséquence, le code source complet de HoloShift est distribué sous licence AGPL-3.0 et téléchargeable via le lien « Code source » en bas de page.</p>
 <h2>Contenus</h2><p>Vous restez seul propriétaire et responsable des photos et vidéos que vous utilisez. Les exemples de démonstration ont été générés par ordinateur pour ce site.</p>`,
@@ -307,7 +307,7 @@ const en: Dict = {
   'footer.privacy': 'Privacy',
   'footer.source': 'Source code',
   'legal.body': `<h2>Publisher</h2><p>HoloShift is a personal, non-commercial project. Contact: through the project page where you got this link.</p>
-<h2>Hosting</h2><p>Netlify, Inc. — 512 2nd Street, Suite 200, San Francisco, CA 94107, USA — netlify.com.</p>
+<h2>Hosting</h2><p>GitHub Pages — GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA — github.com.</p>
 <h2>How it works</h2><p>HoloShift is a static website: no application server, no database, no user account. All processing (cut-out, composition, export) happens in your browser.</p>
 <h2>Open source</h2><p>HoloShift uses <b>@imgly/background-removal</b> (AGPL-3.0), <b>ONNX Runtime Web</b> (MIT), <b>MediaPipe</b> (Apache-2.0), and the <b>Orbitron</b> and <b>Space Grotesk</b> fonts (SIL OFL). Accordingly, HoloShift’s complete source code is distributed under the AGPL-3.0 license and can be downloaded via the “Source code” link at the bottom of the page.</p>
 <h2>Content</h2><p>You remain the sole owner of and responsible for the photos and videos you use. The demo examples were computer-generated for this site.</p>`,
