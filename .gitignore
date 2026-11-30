@@ -1,0 +1,5 @@
+node_modules/
+dist/
+public/ai/
+.netlify/
+e2e-shots/

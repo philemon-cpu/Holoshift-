@@ -1,0 +1,31 @@
+{
+  "name": "holoshift",
+  "version": "1.0.0",
+  "description": "HoloShift : transforme photos et vidéos en hologrammes pour pyramide Pepper’s ghost",
+  "scripts": {
+    "predev": "node scripts/prepare-models.mjs",
+    "dev": "vite --host",
+    "prebuild": "node scripts/prepare-models.mjs",
+    "build": "tsc && vite build",
+    "preview": "vite preview --host",
+    "test": "vitest run"
+  },
+  "license": "AGPL-3.0-or-later",
+  "devDependencies": {
+    "@imgly/background-removal-data": "^1.4.5",
+    "@types/qrcode": "^1.5.6",
+    "jsdom": "^31.0.1",
+    "typescript": "^7.0.2",
+    "vite": "^6.4.6",
+    "vitest": "^3.2.7"
+  },
+  "dependencies": {
+    "@fontsource/orbitron": "^5.3.0",
+    "@fontsource/space-grotesk": "^5.3.0",
+    "@imgly/background-removal": "^1.7.0",
+    "@mediapipe/tasks-vision": "^0.10.21",
+    "qrcode": "^1.5.4"
+  },
+  "private": true,
+  "type": "module"
+}

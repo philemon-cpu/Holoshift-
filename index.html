@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>HoloShift — photos et vidéos en hologrammes</title>
+  <meta name="description" content="Transformez vos photos et vidéos en hologrammes pour pyramide Pepper's ghost. Gratuit, sans compte, tout reste sur votre téléphone." />
+  <meta name="theme-color" content="#03040b" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="HoloShift" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <meta property="og:title" content="HoloShift" />
+  <meta property="og:description" content="Vos photos et vidéos en hologrammes 3D, directement sur votre téléphone." />
+  <meta property="og:image" content="/icons/og.png" />
+</head>
+<body>
+  <canvas id="particles" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <a href="#/" class="brand" aria-label="HoloShift">
+      <img src="/icons/icon.svg" alt="" width="30" height="30" />
+      <span class="logo-text">HoloShift</span>
+    </a>
+    <nav class="topnav">
+      <a href="#/guide" data-i18n="nav.guide">Pyramide</a>
+      <button class="lang-btn" id="langBtn" type="button" aria-label="Language">EN</button>
+    </nav>
+  </header>
+
+  <main id="app">
+    <!-- ============ ACCUEIL ============ -->
+    <section class="view" data-view="home">
+      <div class="hero">
+        <div class="hero-prism" aria-hidden="true">
+          <svg viewBox="0 0 200 140" class="prism-svg">
+            <defs>
+              <linearGradient id="rb" x1="0" x2="1">
+                <stop offset="0" stop-color="#ff3d6e"/><stop offset=".2" stop-color="#ffb03d"/>
+                <stop offset=".4" stop-color="#f6ff3d"/><stop offset=".55" stop-color="#3dff8b"/>
+                <stop offset=".7" stop-color="#22e6ff"/><stop offset=".85" stop-color="#8b5cff"/>
+                <stop offset="1" stop-color="#ff3df2"/>
+              </linearGradient>
+            </defs>
+            <line x1="0" y1="78" x2="78" y2="70" stroke="#fff" stroke-width="2.4" class="beam-in"/>
+            <g class="rainbow">
+              <path d="M112 66 L200 30 L200 112 L112 76 Z" fill="url(#rb)" opacity=".55"/>
+            </g>
+            <path d="M100 18 L140 100 L60 100 Z" fill="rgba(140,220,255,.08)" stroke="#9ef3ff" stroke-width="1.6"/>
+          </svg>
+        </div>
+        <h1 class="logo-big">HoloShift</h1>
+        <p class="tagline" data-i18n="home.tagline">Vos photos et vidéos flottent en 3D au-dessus de votre téléphone.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#/create" data-i18n="home.cta">Créer un hologramme</a>
+          <a class="btn btn-ghost" href="#/create?demo" data-i18n="home.demo">Essayer la démo</a>
+        </div>
+        <p class="privacy-pill">🔒 <span data-i18n="home.private">100 % sur votre téléphone : rien n'est envoyé sur Internet.</span></p>
+      </div>
+
+      <ol class="how">
+        <li class="card">
+          <span class="how-num">1</span>
+          <h3 data-i18n="step.import">Importer</h3>
+          <p data-i18n="home.s1">Une photo ou une vidéo, depuis la galerie ou l'appareil photo.</p>
+        </li>
+        <li class="card">
+          <span class="how-num">2</span>
+          <h3 data-i18n="step.adjust">Ajuster</h3>
+          <p data-i18n="home.s2">Le sujet est détouré automatiquement puis disposé en croix sur fond noir.</p>
+        </li>
+        <li class="card">
+          <span class="how-num">3</span>
+          <h3 data-i18n="step.project">Projeter</h3>
+          <p data-i18n="home.s3">Plein écran, posez la pyramide au centre… et l'hologramme apparaît.</p>
+        </li>
+      </ol>
+
+      <div class="card pyramid-teaser">
+        <svg viewBox="0 0 120 80" class="teaser-svg" aria-hidden="true">
+          <rect x="10" y="62" width="100" height="10" rx="3" fill="#0d1430" stroke="#22e6ff" stroke-width="1"/>
+          <path d="M50 62 L30 22 L90 22 L70 62 Z" fill="rgba(34,230,255,.08)" stroke="#9ef3ff" stroke-width="1"/>
+          <circle cx="60" cy="38" r="7" fill="#ff3df2" opacity=".8" class="float-dot"/>
+        </svg>
+        <div>
+          <h3 data-i18n="home.pyr.title">Pas encore de pyramide ?</h3>
+          <p data-i18n="home.pyr.text">Fabriquez-la en 10 minutes avec un boîtier de CD ou une feuille de plastique transparent.</p>
+          <a href="#/guide" class="link" data-i18n="home.pyr.link">Voir le guide et le patron →</a>
+        </div>
+      </div>
+
+      <div class="install-box hidden" id="installBox">
+        <button class="btn btn-ghost" id="installBtn" type="button" data-i18n="home.install">Installer l'application</button>
+      </div>
+    </section>
+
+    <!-- ============ CRÉATION ============ -->
+    <section class="view" data-view="create">
+      <ol class="stepper" aria-label="Étapes">
+        <li data-step="1"><span>1</span><b data-i18n="step.import">Importer</b></li>
+        <li data-step="2"><span>2</span><b data-i18n="step.adjust">Ajuster</b></li>
+        <li data-step="3"><span>3</span><b data-i18n="step.project">Projeter</b></li>
+      </ol>
+
+      <!-- Étape 1 -->
+      <div class="step" data-panel="1">
+        <h2 data-i18n="import.title">Choisissez une photo ou une vidéo</h2>
+        <div class="import-grid">
+          <label class="import-btn">
+            <input type="file" accept="image/*,video/*" id="fileGallery" hidden />
+            <span class="ico">🖼️</span><b data-i18n="import.gallery">Galerie</b>
+            <small data-i18n="import.galleryHint">Photo ou vidéo</small>
+          </label>
+          <label class="import-btn">
+            <input type="file" accept="image/*" capture="environment" id="fileCamera" hidden />
+            <span class="ico">📷</span><b data-i18n="import.photo">Prendre une photo</b>
+            <small data-i18n="import.photoHint">Appareil photo</small>
+          </label>
+          <label class="import-btn">
+            <input type="file" accept="video/*" capture="environment" id="fileVideo" hidden />
+            <span class="ico">🎥</span><b data-i18n="import.video">Filmer</b>
+            <small data-i18n="import.videoHint">30 secondes max</small>
+          </label>
+        </div>
+        <h3 class="sub" data-i18n="import.demoTitle">Ou essayez un exemple</h3>
+        <div class="demo-grid">
+          <button class="demo-card" type="button" data-demo="photo">
+            <img src="/demo/crystal-thumb.webp" alt="" loading="lazy" />
+            <span data-i18n="demo.photo">Photo : cristal</span>
+          </button>
+          <button class="demo-card" type="button" data-demo="video">
+            <img src="/demo/orbit-thumb.webp" alt="" loading="lazy" />
+            <span data-i18n="demo.video">Vidéo : atome lumineux</span>
+          </button>
+        </div>
+        <p class="tip" data-i18n="import.tip">Astuce : un sujet bien éclairé, sur un fond simple, donne le meilleur hologramme.</p>
+
+        <div class="card trim hidden" id="trimBox">
+          <h3 data-i18n="trim.title">Vidéo trop longue : choisissez un passage (30 s max)</h3>
+          <video id="trimVideo" playsinline muted preload="auto"></video>
+          <div class="trim-row">
+            <label><span data-i18n="trim.start">Début</span> <output id="trimStartOut">0 s</output>
+              <input type="range" id="trimStart" min="0" max="100" step="0.1" value="0" />
+            </label>
+            <label><span data-i18n="trim.end">Fin</span> <output id="trimEndOut">30 s</output>
+              <input type="range" id="trimEnd" min="0" max="100" step="0.1" value="30" />
+            </label>
+          </div>
+          <button class="btn btn-primary" id="trimOk" type="button" data-i18n="trim.ok">Utiliser ce passage</button>
+        </div>
+      </div>
+
+      <!-- Étape 2 -->
+      <div class="step" data-panel="2">
+        <div class="adjust-layout">
+          <div class="preview-wrap">
+            <div class="preview" id="preview">
+              <div class="preview-busy hidden" id="busy">
+                <div class="spinner" aria-hidden="true"></div>
+                <p id="busyText">…</p>
+                <div class="progress"><i id="busyBar"></i></div>
+                <button class="btn btn-small btn-ghost hidden" id="busyCancel" type="button" data-i18n="common.cancel">Annuler</button>
+              </div>
+            </div>
+            <p class="preview-note" data-i18n="adjust.previewNote">Aperçu de l'écran du téléphone</p>
+          </div>
+
+          <div class="controls">
+            <div class="tabs" role="tablist">
+              <button type="button" role="tab" class="tab active" data-tab="cut" data-i18n="tab.cut">Détourage</button>
+              <button type="button" role="tab" class="tab" data-tab="look" data-i18n="tab.look">Réglages</button>
+              <button type="button" role="tab" class="tab" data-tab="anim" id="tabAnimBtn" data-i18n="tab.anim">Animation</button>
+            </div>
+
+            <div class="tabpanel" data-tabpanel="cut">
+              <div class="seg" id="cutMode">
+                <button type="button" data-mode="ai"><b data-i18n="cut.ai">Automatique</b><small data-i18n="cut.aiHint">IA, tout sujet</small></button>
+                <button type="button" data-mode="key"><b data-i18n="cut.key">Fond uni</b><small data-i18n="cut.keyHint">noir, vert…</small></button>
+                <button type="button" data-mode="none"><b data-i18n="cut.none">Sans détourage</b><small data-i18n="cut.noneHint">image entière</small></button>
+              </div>
+
+              <div class="sub-panel" data-cut="ai-video">
+                <p class="label" data-i18n="cut.videoQuality">Qualité du détourage vidéo</p>
+                <div class="seg seg-small" id="videoAi">
+                  <button type="button" data-q="person"><b data-i18n="cut.person">Rapide</b><small data-i18n="cut.personHint">personnes</small></button>
+                  <button type="button" data-q="hq"><b data-i18n="cut.hq">Haute qualité</b><small data-i18n="cut.hqHint">tout sujet, lent</small></button>
+                </div>
+              </div>
+
+              <div class="sub-panel" data-cut="key">
+                <p class="label" data-i18n="cut.bgColor">Couleur du fond</p>
+                <div class="swatches" id="keySwatches">
+                  <button type="button" data-color="#000000" style="--c:#000" aria-label="noir"></button>
+                  <button type="button" data-color="#ffffff" style="--c:#fff" aria-label="blanc"></button>
+                  <button type="button" data-color="#00b140" style="--c:#00b140" aria-label="vert"></button>
+                  <button type="button" data-color="#0047bb" style="--c:#0047bb" aria-label="bleu"></button>
+                  <label class="swatch-pick" aria-label="autre couleur"><input type="color" id="keyColor" value="#000000" /></label>
+                </div>
+                <label class="slider"><span data-i18n="cut.tolerance">Tolérance</span><input type="range" id="keyTh" min="0" max="0.6" step="0.01" /></label>
+                <label class="slider"><span data-i18n="cut.softness">Douceur des bords</span><input type="range" id="keySoft" min="0" max="0.4" step="0.01" /></label>
+              </div>
+
+              <div class="sub-panel" data-cut="retouch">
+                <button class="btn btn-ghost btn-block" id="retouchBtn" type="button">✏️ <span data-i18n="cut.retouch">Retoucher (gomme / restaurer)</span></button>
+              </div>
+              <p class="hint" id="cutHint"></p>
+            </div>
+
+            <div class="tabpanel hidden" data-tabpanel="look">
+              <label class="slider"><span data-i18n="look.size">Taille du sujet</span><input type="range" id="pSize" min="0.2" max="1" step="0.01" /></label>
+              <label class="slider"><span data-i18n="look.gap">Distance au centre</span><input type="range" id="pGap" min="0" max="0.6" step="0.01" /></label>
+              <label class="slider"><span data-i18n="look.brightness">Luminosité</span><input type="range" id="pBright" min="-0.4" max="0.4" step="0.01" /></label>
+              <label class="slider"><span data-i18n="look.contrast">Contraste</span><input type="range" id="pContrast" min="0.5" max="2" step="0.01" /></label>
+              <label class="slider"><span data-i18n="look.glow">Lueur</span><input type="range" id="pGlow" min="0" max="1.5" step="0.01" /></label>
+              <label class="toggle"><input type="checkbox" id="pClip" /><span data-i18n="look.clip">Découpe en croix (évite les reflets parasites)</span></label>
+              <label class="toggle"><input type="checkbox" id="pMirror" /><span data-i18n="look.mirror">Correction miroir (texte lisible dans la pyramide)</span></label>
+              <label class="toggle"><input type="checkbox" id="pInvert" /><span data-i18n="look.invert">Inverser haut / bas</span></label>
+              <button class="btn btn-small btn-ghost" id="resetLook" type="button" data-i18n="look.reset">Réinitialiser</button>
+            </div>
+
+            <div class="tabpanel hidden" data-tabpanel="anim">
+              <p class="label" data-i18n="anim.title">Animation de la photo</p>
+              <div class="seg seg-small" id="animKind">
+                <button type="button" data-anim="none"><b data-i18n="anim.none">Aucune</b></button>
+                <button type="button" data-anim="float"><b data-i18n="anim.float">Flottement</b></button>
+                <button type="button" data-anim="swing"><b data-i18n="anim.swing">Balancement</b></button>
+                <button type="button" data-anim="spin"><b data-i18n="anim.spin">Rotation</b></button>
+              </div>
+            </div>
+
+            <div class="nav-row">
+              <button class="btn btn-ghost" type="button" data-goto="1" data-i18n="common.back">← Retour</button>
+              <button class="btn btn-primary" type="button" data-goto="3" id="toProject" data-i18n="adjust.next">Projeter →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Étape 3 -->
+      <div class="step" data-panel="3">
+        <div class="project-hero">
+          <button class="btn btn-primary btn-huge" id="launch" type="button">✨ <span data-i18n="project.launch">Lancer l'hologramme</span></button>
+          <ul class="checklist">
+            <li data-i18n="project.c1">☀️ Mettez la luminosité de l'écran au maximum</li>
+            <li data-i18n="project.c2">🌑 Baissez la lumière de la pièce</li>
+            <li data-i18n="project.c3">🔺 Posez la pyramide, pointe en bas, au centre de la croix</li>
+            <li data-i18n="project.c4">👀 Regardez la pyramide de côté, à hauteur des yeux</li>
+          </ul>
+          <div class="card ios-tip hidden" id="iosTip">
+            <h3 data-i18n="ios.title">Sur iPhone : passez en plein écran</h3>
+            <p data-i18n="ios.text">Safari ne permet pas le vrai plein écran. Ajoutez HoloShift à l'écran d'accueil, puis ouvrez-le depuis l'icône :</p>
+            <ol class="ios-steps">
+              <li><span class="ios-ico"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 3v12M7 8l5-5 5 5" fill="none" stroke="#22e6ff" stroke-width="2"/><rect x="4" y="11" width="16" height="10" rx="2" fill="none" stroke="#22e6ff" stroke-width="2"/></svg></span><span data-i18n="ios.s1">Touchez le bouton Partager en bas de Safari</span></li>
+              <li><span class="ios-ico"><svg viewBox="0 0 24 24" width="22" height="22"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="#22e6ff" stroke-width="2"/><path d="M12 8v8M8 12h8" stroke="#22e6ff" stroke-width="2"/></svg></span><span data-i18n="ios.s2">Choisissez « Sur l'écran d'accueil »</span></li>
+              <li><span class="ios-ico"><img src="/icons/icon.svg" width="22" height="22" alt="" /></span><span data-i18n="ios.s3">Ouvrez HoloShift depuis la nouvelle icône</span></li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="card export">
+          <h3 data-i18n="export.title">Enregistrer et partager</h3>
+          <div class="export-row">
+            <button class="btn btn-ghost" id="exportPng" type="button">🖼️ <span data-i18n="export.png">Image PNG</span></button>
+            <button class="btn btn-ghost" id="exportVideo" type="button">🎬 <span data-i18n="export.video">Vidéo</span></button>
+            <button class="btn btn-ghost hidden" id="shareSite" type="button">🔗 <span data-i18n="export.shareSite">Partager HoloShift</span></button>
+          </div>
+          <p class="hint" id="exportHint"></p>
+        </div>
+        <div class="nav-row">
+          <button class="btn btn-ghost" type="button" data-goto="2" data-i18n="common.back">← Retour</button>
+          <a class="btn btn-ghost" href="#/guide" data-i18n="project.guide">Guide pyramide</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GUIDE PYRAMIDE ============ -->
+    <section class="view" data-view="guide">
+      <h1 class="page-title" data-i18n="guide.title">Fabriquer la pyramide</h1>
+      <p class="lead" data-i18n="guide.lead">Une petite pyramide transparente posée sur l'écran reflète les 4 images : le sujet semble flotter en 3D à l'intérieur. C'est l'illusion du « fantôme de Pepper ».</p>
+
+      <div class="card">
+        <h2 data-i18n="guide.need">Matériel</h2>
+        <ul class="bullets">
+          <li data-i18n="guide.m1">Un boîtier de CD transparent, ou une feuille de plastique rigide transparent (rhodoïd, couvercle de boîte, intercalaire transparent)</li>
+          <li data-i18n="guide.m2">Une feuille de papier, une imprimante (ou une règle et un crayon)</li>
+          <li data-i18n="guide.m3">Un cutter et une règle métallique (demandez l'aide d'un adulte)</li>
+          <li data-i18n="guide.m4">Du ruban adhésif transparent</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="guide.size">1. Votre patron sur mesure</h2>
+        <label class="field"><span data-i18n="guide.diag">Diagonale de l'écran (pouces)</span>
+          <input type="number" id="diag" min="4" max="13" step="0.1" value="6.1" inputmode="decimal" />
+        </label>
+        <p class="hint" data-i18n="guide.diagHint">Vous la trouvez dans les caractéristiques de votre téléphone (ex. 6,1″).</p>
+        <div class="dims" id="dims"></div>
+        <div class="template-preview" id="templatePreview"></div>
+        <div class="export-row">
+          <button class="btn btn-primary" id="dlTemplate" type="button" data-i18n="guide.download">Télécharger le patron (SVG)</button>
+          <button class="btn btn-ghost" id="printTemplate" type="button" data-i18n="guide.print">Imprimer</button>
+        </div>
+        <p class="hint" data-i18n="guide.printHint">Imprimez à 100 % (« taille réelle ») et vérifiez la règle de 5 cm.</p>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="guide.steps">2. Découper et assembler</h2>
+        <ol class="guide-steps">
+          <li>
+            <svg viewBox="0 0 120 60" aria-hidden="true"><rect x="20" y="8" width="80" height="44" fill="rgba(34,230,255,.06)" stroke="#9ef3ff"/><path d="M30 14 L90 14 L72 46 L48 46 Z" fill="none" stroke="#ff3df2" stroke-dasharray="3 2"/></svg>
+            <p data-i18n="guide.g1">Posez le patron sous le plastique et tracez les 4 trapèzes au feutre (ou scotchez le patron dessus).</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 120 60" aria-hidden="true"><path d="M20 50 L100 10" stroke="#9ef3ff" stroke-width="2"/><path d="M84 6 l14 4 -4 6 z" fill="#22e6ff"/></svg>
+            <p data-i18n="guide.g2">Rayez plusieurs fois le long de la règle avec le cutter, puis pliez : le plastique se casse net. Retirez les bords coupants.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 120 60" aria-hidden="true"><path d="M50 52 L30 10 L90 10 L70 52 Z" fill="rgba(34,230,255,.08)" stroke="#9ef3ff"/><path d="M40 30 L80 30" stroke="#ffb03d" stroke-width="3"/></svg>
+            <p data-i18n="guide.g3">Assemblez les 4 faces bord à bord avec l'adhésif : vous obtenez une pyramide sans sommet.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 120 60" aria-hidden="true"><rect x="10" y="48" width="100" height="8" rx="2" fill="#0d1430" stroke="#22e6ff"/><path d="M52 48 L34 12 L86 12 L68 48 Z" fill="rgba(34,230,255,.08)" stroke="#9ef3ff"/><circle cx="60" cy="28" r="6" fill="#ff3df2" opacity=".8"/></svg>
+            <p data-i18n="guide.g4">Lancez l'hologramme, posez la pyramide le petit côté vers le bas, au centre de la croix. Regardez de côté !</p>
+          </li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="guide.tipsTitle">Astuces</h2>
+        <ul class="bullets">
+          <li data-i18n="guide.t1">Plus la pièce est sombre, plus l'effet est spectaculaire.</li>
+          <li data-i18n="guide.t2">Réglez « Distance au centre » pour que le bas du sujet touche le petit côté de la pyramide.</li>
+          <li data-i18n="guide.t3">Un sujet clair et coloré sur fond noir donne le meilleur résultat.</li>
+        </ul>
+      </div>
+      <a class="btn btn-primary" href="#/create" data-i18n="home.cta">Créer un hologramme</a>
+    </section>
+
+    <!-- ============ MENTIONS LÉGALES ============ -->
+    <section class="view legal" data-view="legal">
+      <h1 class="page-title" data-i18n="legal.title">Mentions légales</h1>
+      <div class="card" data-i18n-html="legal.body"></div>
+    </section>
+
+    <!-- ============ CONFIDENTIALITÉ ============ -->
+    <section class="view legal" data-view="privacy">
+      <h1 class="page-title" data-i18n="privacy.title">Confidentialité</h1>
+      <div class="card" data-i18n-html="privacy.body"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a href="#/legal" data-i18n="footer.legal">Mentions légales</a>
+    <a href="#/privacy" data-i18n="footer.privacy">Confidentialité</a>
+    <a href="/holoshift-source.zip" data-i18n="footer.source">Code source</a>
+  </footer>
+
+  <!-- ============ MODE AFFICHAGE ============ -->
+  <div class="display hidden" id="display" aria-hidden="true">
+    <div class="display-stage" id="displayStage"></div>
+    <div class="display-ui" id="displayUi">
+      <div class="display-top">
+        <button class="dbtn" id="dExit" type="button" aria-label="Quitter">✕</button>
+        <div class="display-actions">
+          <button class="dbtn" id="dPlay" type="button" aria-label="Lecture/Pause">⏸</button>
+          <button class="dbtn" id="dSound" type="button" aria-label="Son">🔇</button>
+          <button class="dbtn" id="dFull" type="button" aria-label="Plein écran">⛶</button>
+        </div>
+      </div>
+      <div class="display-bottom">
+        <label class="dslider"><span data-i18n="look.size">Taille du sujet</span><input type="range" id="dSize" min="0.2" max="1" step="0.01" /></label>
+        <label class="dslider"><span data-i18n="look.gap">Distance au centre</span><input type="range" id="dGap" min="0" max="0.6" step="0.01" /></label>
+        <p class="display-hint" data-i18n="display.hint">Touchez l'écran pour masquer / afficher les commandes</p>
+      </div>
+    </div>
+    <div class="toast hidden" id="toast"></div>
+  </div>
+
+  <!-- ============ RETOUCHE ============ -->
+  <div class="modal hidden" id="retouch" role="dialog" aria-modal="true">
+    <div class="retouch-head">
+      <button class="btn btn-small btn-ghost" id="rtCancel" type="button" data-i18n="common.cancel">Annuler</button>
+      <b data-i18n="rt.title">Retouche</b>
+      <button class="btn btn-small btn-primary" id="rtDone" type="button" data-i18n="common.done">Terminé</button>
+    </div>
+    <div class="retouch-stage" id="rtStage"><canvas id="rtCanvas"></canvas></div>
+    <div class="retouch-tools">
+      <div class="seg seg-small" id="rtMode">
+        <button type="button" data-rt="erase" class="active"><b data-i18n="rt.erase">Gomme</b></button>
+        <button type="button" data-rt="restore"><b data-i18n="rt.restore">Restaurer</b></button>
+      </div>
+      <label class="slider"><span data-i18n="rt.brush">Taille du pinceau</span><input type="range" id="rtSize" min="4" max="120" value="36" /></label>
+      <div class="retouch-row">
+        <button class="btn btn-small btn-ghost" id="rtUndo" type="button" data-i18n="rt.undo">↶ Annuler le dernier trait</button>
+        <label class="toggle"><input type="checkbox" id="rtShowRemoved" checked /><span data-i18n="rt.show">Voir les zones retirées</span></label>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast global hidden" id="gToast"></div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
